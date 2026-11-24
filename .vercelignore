@@ -18,6 +18,11 @@ public/fonts-manifest.dev.json
 tests
 phpunit.xml
 
+# Locally generated framework manifests list dev-only providers (Pail, Tinker…)
+# that the serverless build does not install. They are regenerated at runtime
+# into /tmp via APP_*_CACHE instead.
+bootstrap/cache/*.php
+
 storage/logs/*
 storage/framework/cache/data/*
 storage/framework/sessions/*
