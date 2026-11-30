@@ -73,8 +73,8 @@ export default function TourCard({ tour }) {
                     {localized(tour, 'summary', locale)}
                 </p>
 
-                <div className="mt-4 flex items-end justify-between border-t border-white/10 pt-4">
-                    <p className="text-sm text-sand-100/60">
+                <div className="mt-4 flex items-end justify-between gap-3 border-t border-white/10 pt-4">
+                    <p className="min-w-0 text-sm text-sand-100/60">
                         {tour.old_price && (
                             <span className="me-2 text-xs line-through">
                                 {formatPrice(tour.old_price, locale)}
@@ -86,7 +86,7 @@ export default function TourCard({ tour }) {
                         {t('common.currency')}
                         <span className="block text-xs text-sand-100/50">{t('common.perPerson')}</span>
                     </p>
-                    <Button href={`/tours/${tour.slug}`} className="px-4">
+                    <Button href={`/tours/${tour.slug}`} className="shrink-0 px-4">
                         {t('common.viewDetails')}
                     </Button>
                 </div>

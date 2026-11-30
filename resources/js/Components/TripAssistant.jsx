@@ -4,6 +4,23 @@ import { useLocale } from '../i18n/LocaleContext';
 import { formatPrice, localized } from '../lib/format';
 import Picture from './Picture';
 
+/** localStorage can throw (private mode, in-app browsers); never let it break the page. */
+const readFlag = (key) => {
+    try {
+        return window.localStorage.getItem(key);
+    } catch {
+        return null;
+    }
+};
+
+const writeFlag = (key) => {
+    try {
+        window.localStorage.setItem(key, '1');
+    } catch {
+        // storage unavailable — the assistant still works for this visit
+    }
+};
+
 const QUESTIONS = [
     {
         key: 'group',
@@ -62,7 +79,7 @@ export default function TripAssistant() {
     // three invitations, starting a few seconds after the page
     // settles. It retires for good once the assistant is opened.
     useEffect(() => {
-        if (window.localStorage.getItem('masr-assistant-opened')) return undefined;
+        if (readFlag('masr-assistant-opened')) return undefined;
         const timers = [
             setTimeout(() => setTeaser(1), 7000),
             setTimeout(() => setTeaser(2), 11500),
@@ -73,7 +90,7 @@ export default function TripAssistant() {
     }, []);
 
     const openAssistant = () => {
-        window.localStorage.setItem('masr-assistant-opened', '1');
+        writeFlag('masr-assistant-opened');
         setTeaser(0);
         setOpen(true);
     };
@@ -98,6 +115,20 @@ export default function TripAssistant() {
     useEffect(() => {
         scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: 'smooth' });
     }, [messages, thinking, open]);
+
+    // Escape closes the panel, the same way the welcome popup behaves.
+    useEffect(() => {
+        if (!open) {
+            return undefined;
+        }
+        const onKey = (event) => {
+            if (event.key === 'Escape') {
+                setOpen(false);
+            }
+        };
+        document.addEventListener('keydown', onKey);
+        return () => document.removeEventListener('keydown', onKey);
+    }, [open]);
 
     const finish = async (finalAnswers) => {
         setThinking(true);
@@ -129,6 +160,10 @@ export default function TripAssistant() {
     };
 
     const choose = (question, [value, labelKey]) => {
+        // A double tap must not send the same answer twice.
+        if (thinking) {
+            return;
+        }
         const nextAnswers = { ...answers, [question.key]: value };
         setAnswers(nextAnswers);
         const userMessage = { from: 'user', text: t(labelKey) };
@@ -154,7 +189,7 @@ export default function TripAssistant() {
     return (
         <>
             {teaser > 0 && !open && (
-                <div className="animate-popup-in fixed bottom-[5.4rem] start-5 z-40 max-w-[248px]">
+                <div className="animate-popup-in fixed bottom-[calc(5.4rem+var(--cookie-bar-h,0px))] start-5 z-40 max-w-[248px]">
                     <button
                         type="button"
                         onClick={openAssistant}
@@ -180,13 +215,20 @@ export default function TripAssistant() {
                 type="button"
                 onClick={() => (open ? setOpen(false) : openAssistant())}
                 aria-label={t('assistant.title')}
-                className="group fixed bottom-5 start-5 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-nile-950/90 shadow-lg shadow-black/30 ring-1 ring-gold-500/60 backdrop-blur transition hover:bg-gold-500 hover:ring-gold-500"
+                aria-expanded={open}
+                aria-controls="trip-assistant-panel"
+                className="group fixed bottom-[calc(1.25rem+var(--cookie-bar-h,0px))] start-5 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-nile-950/90 shadow-lg shadow-black/30 ring-1 ring-gold-500/60 backdrop-blur transition hover:bg-gold-500 hover:ring-gold-500"
             >
                 <span className={`font-glyph text-[28px] leading-none text-gold-300 transition group-hover:text-ink-900 ${open ? '' : 'animate-beckon'}`}>𓂀</span>
             </button>
 
             {open && (
-                <div className="animate-popup-in fixed bottom-24 start-5 z-50 flex max-h-[70vh] w-[calc(100vw-2.5rem)] max-w-sm flex-col overflow-hidden rounded-lg bg-nile-950/95 shadow-2xl shadow-black/50 ring-1 ring-gold-500/40 backdrop-blur">
+                <div
+                    id="trip-assistant-panel"
+                    role="dialog"
+                    aria-label={t('assistant.title')}
+                    className="animate-popup-in fixed bottom-[calc(6rem+var(--cookie-bar-h,0px))] start-5 z-50 flex max-h-[calc(70vh-var(--cookie-bar-h,0px))] w-[calc(100vw-2.5rem)] max-w-sm flex-col overflow-hidden rounded-lg bg-nile-950/95 shadow-2xl shadow-black/50 ring-1 ring-gold-500/40 backdrop-blur"
+                >
                     <div className="flex items-center justify-between border-b border-white/10 px-4 py-3">
                         <p className="flex items-center gap-2 text-sm font-bold text-sand-100">
                             <span className="font-glyph text-lg text-gold-300">𓂀</span>
@@ -219,7 +261,9 @@ export default function TripAssistant() {
                                                     <span className="mt-0.5 block text-[11px] text-sand-100/60">
                                                         {localized(tour, 'destination', locale)} · {tour.duration_days} {t('assistant.days')} · ★ {tour.rating.toFixed(1)}
                                                     </span>
-                                                    <span className="mt-1 block text-sm font-bold text-gold-300">{formatPrice(tour.price, locale)}</span>
+                                                    <span className="mt-1 block text-sm font-bold text-gold-300">
+                                                        {formatPrice(tour.price, locale)} {t('common.currency')}
+                                                    </span>
                                                 </span>
                                             </Link>
                                         ))}

@@ -20,7 +20,7 @@ const VARIANTS = {
 };
 
 const BASE =
-    'font-subhead inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md px-6 py-2.5 text-sm font-bold transition-colors duration-150 ease-stone';
+    'font-subhead inline-flex min-h-[44px] items-center justify-center gap-2 whitespace-nowrap rounded-md px-6 py-2.5 text-sm font-bold transition-colors duration-150 ease-stone';
 
 export default function Button({ variant = 'primary', href, className = '', children, ...props }) {
     const classes = `${BASE} ${VARIANTS[variant] ?? VARIANTS.primary} ${className}`;

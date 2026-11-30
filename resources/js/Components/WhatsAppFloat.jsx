@@ -24,7 +24,7 @@ export default function WhatsAppFloat() {
             target="_blank"
             rel="noreferrer"
             aria-label={t('topbar.bookOnWhatsapp')}
-            className="group fixed bottom-5 end-5 z-40 flex h-12 items-center justify-center gap-2 rounded-full px-3 sm:px-4 bg-nile-950/90 shadow-lg shadow-black/40 ring-1 ring-gold-500/60 backdrop-blur transition duration-300 ease-stone hover:scale-105 hover:bg-gold-500"
+            className="group fixed bottom-[calc(1.25rem+var(--cookie-bar-h,0px))] end-5 z-40 flex h-12 items-center justify-center gap-2 rounded-full px-3 sm:px-4 bg-nile-950/90 shadow-lg shadow-black/40 ring-1 ring-gold-500/60 backdrop-blur transition duration-300 ease-stone hover:scale-105 hover:bg-gold-500"
         >
             <span aria-hidden="true" className="pointer-events-none animate-ping absolute inset-0 rounded-full bg-gold-500 opacity-20 [animation-duration:2.2s]" />
             <svg viewBox="0 0 24 24" fill="currentColor" className="relative h-6 w-6 text-gold-400 transition-colors group-hover:text-ink-900" aria-hidden="true">
