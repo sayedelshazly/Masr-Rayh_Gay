@@ -65,6 +65,13 @@ return [
     |
     */
 
+    /*
+    | Traveller photo uploads need persistent file storage, which Vercel's
+    | read-only serverless disk does not have. Keep off until object storage
+    | (e.g. Supabase Storage) is wired up, then set PHOTO_UPLOADS=true.
+    */
+    'photo_uploads' => (bool) env('PHOTO_UPLOADS', false),
+
     'timezone' => env('APP_TIMEZONE', 'Africa/Cairo'),
 
     /*

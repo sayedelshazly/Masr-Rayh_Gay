@@ -39,7 +39,7 @@ class SiteSetting extends Model
     {
         return [
             'reviews' => $this->reviews_enabled,
-            'photos' => $this->photos_enabled,
+            'photos' => $this->photos_enabled && config('app.photo_uploads'),
             'film' => $this->film_enabled,
             'plan' => $this->plan_enabled,
         ];

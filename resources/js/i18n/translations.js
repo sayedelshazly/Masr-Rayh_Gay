@@ -17,7 +17,7 @@ export const translations = {
         },
         topbar: {
             phone: '+20 109 968 7091',
-            email: 'hello@masrrayhgay.travel',
+            email: 'selshazly724@gmail.com',
             note: 'رحلات يومية من القاهرة والأقصر وأسوان',
             whatsappMessage: 'أهلاً، عندي استفسار عن رحلاتكم',
         },
@@ -844,7 +844,7 @@ export const translations = {
         },
         topbar: {
             phone: '+20 109 968 7091',
-            email: 'hello@masrrayhgay.travel',
+            email: 'selshazly724@gmail.com',
             note: 'Daily tours from Cairo, Luxor & Aswan',
             whatsappMessage: 'Hello, I have a question about your tours',
         },

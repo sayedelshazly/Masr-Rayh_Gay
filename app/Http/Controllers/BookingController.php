@@ -147,7 +147,7 @@ class BookingController extends Controller
         return Inertia::render('Bookings/Show', [
             'booking' => $booking,
             'canReview' => $booking->canBeReviewed() && $booking->review === null,
-            'canSharePhotos' => $booking->canSharePhotos(),
+            'canSharePhotos' => $booking->canSharePhotos() && config('app.photo_uploads'),
             'photos' => $booking->galleryPhotos->map(fn ($photo) => [
                 'id' => $photo->id,
                 'url' => $photo->url(),
