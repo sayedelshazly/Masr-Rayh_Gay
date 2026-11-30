@@ -27,6 +27,15 @@ class SiteSetting extends Model
     /** The one settings row, created with defaults on first use. */
     public static function singleton(): static
     {
+        // Read once per request: every page asks for it (shared props,
+        // feature switches), and each read is a DB round trip.
+        return app()->bound('masr.site-setting')
+            ? app('masr.site-setting')
+            : tap(static::loadSingleton(), fn ($m) => app()->instance('masr.site-setting', $m));
+    }
+
+    private static function loadSingleton(): static
+    {
         $setting = static::query()->firstOrCreate([], ['hold_minutes' => Booking::HOLD_MINUTES]);
 
         // A freshly created model does not carry the columns' DB

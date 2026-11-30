@@ -68,6 +68,7 @@ function Hero() {
                 muted
                 loop
                 playsInline
+                preload="metadata"
                 poster="/images/destinations/cairo-giza.jpg"
                 aria-hidden="true"
             >
