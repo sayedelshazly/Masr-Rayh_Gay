@@ -1,6 +1,7 @@
 import { useForm } from '@inertiajs/react';
 import { useLocale } from '../../../i18n/LocaleContext';
 import { localized } from '../../../lib/format';
+import Select from '../../../Components/Select';
 
 const inputCls =
     'w-full rounded-lg border border-sand bg-ivory px-3 py-2 text-sm outline-none focus:border-gold';
@@ -60,7 +61,7 @@ export default function TourForm({ tour = null, destinations, types }) {
         <form onSubmit={submit} className="space-y-5 rounded-2xl bg-white p-6 shadow-sm ring-1 ring-sand">
             <div className="grid gap-4 sm:grid-cols-2">
                 <Field label={t('admin.fields.destination')} error={errors.destination_id}>
-                    <select
+                    <Select tone="light"
                         value={data.destination_id}
                         onChange={(e) => setData('destination_id', e.target.value)}
                         className={inputCls}
@@ -72,7 +73,7 @@ export default function TourForm({ tour = null, destinations, types }) {
                                 {localized(d, 'name', locale)}
                             </option>
                         ))}
-                    </select>
+                    </Select>
                 </Field>
                 <Field label={t('admin.fields.slug')} error={errors.slug} hint={t('admin.fields.slugHint')}>
                     <input value={data.slug} onChange={(e) => setData('slug', e.target.value)} className={inputCls} dir="ltr" />
@@ -117,13 +118,13 @@ export default function TourForm({ tour = null, destinations, types }) {
                     <input type="number" min="0" step="0.01" value={data.old_price} onChange={(e) => setData('old_price', e.target.value)} className={inputCls} />
                 </Field>
                 <Field label={t('admin.fields.type')} error={errors.type}>
-                    <select value={data.type} onChange={(e) => setData('type', e.target.value)} className={inputCls}>
+                    <Select tone="light" value={data.type} onChange={(e) => setData('type', e.target.value)} className={inputCls}>
                         {types.map((type) => (
                             <option key={type} value={type}>
                                 {t(`tours.types.${type}`)}
                             </option>
                         ))}
-                    </select>
+                    </Select>
                 </Field>
                 <Field label={t('admin.fields.rating')} error={errors.rating}>
                     <input type="number" min="0" max="5" step="0.1" value={data.rating} onChange={(e) => setData('rating', e.target.value)} className={inputCls} />

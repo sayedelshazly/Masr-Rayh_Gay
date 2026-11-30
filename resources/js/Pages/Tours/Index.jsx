@@ -5,6 +5,7 @@ import Reveal from '../../Components/Reveal';
 import TourCard from '../../Components/TourCard';
 import { useLocale } from '../../i18n/LocaleContext';
 import { formatPrice, localized } from '../../lib/format';
+import Select from '../../Components/Select';
 
 const MAX_PRICE_OPTIONS = ['', 1500, 2000, 4000, 7000, 15000];
 
@@ -26,7 +27,7 @@ const SORT_LABEL_KEYS = {
 };
 
 const inputClass =
-    'w-full rounded-md border border-sand-100/20 bg-white/5 px-4 py-2.5 text-sm font-medium text-sand-100 outline-none transition-colors placeholder:text-sand-100/35 focus:border-gold-500 [&>option]:text-ink-900';
+    'w-full rounded-md border border-sand-100/20 bg-white/5 px-4 py-2.5 text-sm font-medium text-sand-100 outline-none transition-colors placeholder:text-sand-100/35 focus:border-gold-500';
 
 export default function ToursIndex({ tours, pagination, destinations, types, filters }) {
     const { t, locale } = useLocale();
@@ -82,7 +83,7 @@ export default function ToursIndex({ tours, pagination, destinations, types, fil
                         className={inputClass}
                         aria-label={t('tours.searchPlaceholder')}
                     />
-                    <select
+                    <Select
                         value={filters.destination ?? ''}
                         onChange={(event) => apply({ ...filters, destination: event.target.value, page: undefined })}
                         className={inputClass}
@@ -94,8 +95,8 @@ export default function ToursIndex({ tours, pagination, destinations, types, fil
                                 {localized(destination, 'name', locale)}
                             </option>
                         ))}
-                    </select>
-                    <select
+                    </Select>
+                    <Select
                         value={filters.type ?? ''}
                         onChange={(event) => apply({ ...filters, type: event.target.value, page: undefined })}
                         className={inputClass}
@@ -107,8 +108,8 @@ export default function ToursIndex({ tours, pagination, destinations, types, fil
                                 {t(`tours.types.${type}`)}
                             </option>
                         ))}
-                    </select>
-                    <select
+                    </Select>
+                    <Select
                         value={filters.max_price ?? ''}
                         onChange={(event) => apply({ ...filters, max_price: event.target.value, page: undefined })}
                         className={inputClass}
@@ -121,8 +122,8 @@ export default function ToursIndex({ tours, pagination, destinations, types, fil
                                     : `${t('tours.maxPrice')}: ${formatPrice(value, locale)} ${t('common.currency')}`}
                             </option>
                         ))}
-                    </select>
-                    <select
+                    </Select>
+                    <Select
                         value={filters.duration ?? ''}
                         onChange={(event) => apply({ ...filters, duration: event.target.value, page: undefined })}
                         className={inputClass}
@@ -133,8 +134,8 @@ export default function ToursIndex({ tours, pagination, destinations, types, fil
                                 {value === '' ? `${t('tours.duration')}: ${t(key)}` : t(key)}
                             </option>
                         ))}
-                    </select>
-                    <select
+                    </Select>
+                    <Select
                         value={filters.sort ?? 'featured'}
                         onChange={(event) => apply({ ...filters, sort: event.target.value, page: undefined })}
                         className={inputClass}
@@ -145,7 +146,7 @@ export default function ToursIndex({ tours, pagination, destinations, types, fil
                                 {t(SORT_LABEL_KEYS[option])}
                             </option>
                         ))}
-                    </select>
+                    </Select>
                 </div>
 
                 <div className="mt-6 flex flex-wrap items-center justify-between gap-3">

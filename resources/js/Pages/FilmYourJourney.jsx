@@ -7,9 +7,10 @@ import Button from '../Components/Button';
 import { useLocale } from '../i18n/LocaleContext';
 import { formatPrice, localized } from '../lib/format';
 import Picture from '../Components/Picture';
+import Select from '../Components/Select';
 
 const inputClass =
-    'w-full rounded-sm border border-sand-100/20 bg-white/5 px-3.5 py-2.5 text-sm text-sand-100 placeholder:text-sand-100/35 focus:border-gold-500 focus:outline-none focus:ring-2 focus:ring-gold-500/30 [&>option]:text-ink-900 [color-scheme:dark]';
+    'w-full rounded-sm border border-sand-100/20 bg-white/5 px-3.5 py-2.5 text-sm text-sand-100 placeholder:text-sand-100/35 focus:border-gold-500 focus:outline-none focus:ring-2 focus:ring-gold-500/30';
 
 /** Perforated film-strip edge, pure CSS dots. */
 function FilmStrip() {
@@ -214,12 +215,12 @@ export default function FilmYourJourney({ packages, tours, initial, submitted })
                                     <div className="grid gap-5 sm:grid-cols-2">
                                         <div>
                                             {label(t('film.tour'))}
-                                            <select value={form.data.tour_id} onChange={(e) => form.setData('tour_id', e.target.value)} className={inputClass}>
+                                            <Select value={form.data.tour_id} onChange={(e) => form.setData('tour_id', e.target.value)} className={inputClass}>
                                                 <option value="">{t('film.tourAny')}</option>
                                                 {tours.map((tour) => (
                                                     <option key={tour.id} value={tour.id}>{localized(tour, 'title', locale)}</option>
                                                 ))}
-                                            </select>
+                                            </Select>
                                             {error('tour_id')}
                                         </div>
                                         <div>

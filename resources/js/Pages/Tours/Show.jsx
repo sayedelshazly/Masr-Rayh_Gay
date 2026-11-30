@@ -5,6 +5,7 @@ import Reveal from '../../Components/Reveal';
 import TourCard, { DurationLabel } from '../../Components/TourCard';
 import { useLocale } from '../../i18n/LocaleContext';
 import { formatPrice, formatShortDate, formatTimeLabel, localized } from '../../lib/format';
+import Select from '../../Components/Select';
 
 function SectionTitle({ children }) {
     return <h2 className="font-display text-2xl font-bold text-sand-100 sm:text-3xl">{children}</h2>;
@@ -44,7 +45,7 @@ export default function TourShow({ tour, relatedTours, departures = [], reviews 
     const bookHref = `/tours/${tour.slug}/book?${bookParams.toString()}`;
 
     const miniFieldClass =
-        'w-full rounded-md border border-sand-100/20 bg-white/5 px-3 py-2 text-sm font-medium text-sand-100 outline-none transition-colors placeholder:text-sand-100/35 focus:border-gold-500 [color-scheme:dark]';
+        'w-full rounded-md border border-sand-100/20 bg-white/5 px-3 py-2 text-sm font-medium text-sand-100 outline-none transition-colors placeholder:text-sand-100/35 focus:border-gold-500';
     const miniLabelClass = 'mb-1 block text-xs font-bold text-sand-100/55';
 
     return (
@@ -176,7 +177,7 @@ export default function TourShow({ tour, relatedTours, departures = [], reviews 
                                 {departures.length > 0 ? (
                                     <div>
                                         <label htmlFor="mini_departure" className={miniLabelClass}>{t('booking.chooseDeparture')}</label>
-                                        <select
+                                        <Select
                                             id="mini_departure"
                                             className={miniFieldClass}
                                             value={departureId}
@@ -192,7 +193,7 @@ export default function TourShow({ tour, relatedTours, departures = [], reviews 
                                                         : `${departure.seats_remaining} ${t('booking.seatsLeft')}`}
                                                 </option>
                                             ))}
-                                        </select>
+                                        </Select>
                                         {selectedDeparture && (
                                             <p className="mt-1.5 text-[11px] leading-relaxed text-sand-100/45">{t('booking.holdNote')}</p>
                                         )}

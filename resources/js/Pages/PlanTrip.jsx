@@ -5,12 +5,13 @@ import AppLayout from '../Layouts/AppLayout';
 import Reveal from '../Components/Reveal';
 import { useLocale } from '../i18n/LocaleContext';
 import { localized } from '../lib/format';
+import Select from '../Components/Select';
 
 const INTEREST_KEYS = ['history', 'beach', 'adventure', 'food', 'family', 'luxury'];
 const BUDGET_KEYS = ['any', 'under_3000', '3000_7000', '7000_15000', 'over_15000'];
 
 const inputClass =
-    'w-full rounded-md border border-sand-100/20 bg-white/5 px-4 py-3 text-sm font-medium text-sand-100 outline-none transition-colors placeholder:text-sand-100/35 focus:border-gold-500 [color-scheme:dark]';
+    'w-full rounded-md border border-sand-100/20 bg-white/5 px-4 py-3 text-sm font-medium text-sand-100 outline-none transition-colors placeholder:text-sand-100/35 focus:border-gold-500';
 const labelClass = 'block text-sm font-bold text-sand-100/85';
 const errorClass = 'mt-1.5 text-xs font-medium text-red-300';
 
@@ -151,11 +152,11 @@ export default function PlanTrip({ destinations = [], submitted = false, prefill
 
                                 <div className="mt-6">
                                     <label htmlFor="plan_budget" className={labelClass}>{t('planTrip.budget')}</label>
-                                    <select id="plan_budget" className={`${inputClass} mt-1.5 [&>option]:text-ink-900`} value={form.data.budget} onChange={(e) => form.setData('budget', e.target.value)}>
+                                    <Select id="plan_budget" className={`${inputClass} mt-1.5`} value={form.data.budget} onChange={(e) => form.setData('budget', e.target.value)}>
                                         {BUDGET_KEYS.map((key) => (
                                             <option key={key} value={key}>{t(`planTrip.budgets.${key}`)}</option>
                                         ))}
-                                    </select>
+                                    </Select>
                                 </div>
 
                                 <span className={`${labelClass} mt-6 block`}>{t('planTrip.interestsLabel')}</span>

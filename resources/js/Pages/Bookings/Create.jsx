@@ -6,6 +6,7 @@ import Reveal from '../../Components/Reveal';
 import { DurationLabel } from '../../Components/TourCard';
 import { useLocale } from '../../i18n/LocaleContext';
 import { formatPrice, formatShortDate, formatTimeLabel, localized } from '../../lib/format';
+import Select from '../../Components/Select';
 
 const fieldClass =
     'w-full rounded-md border border-sand-100/20 bg-white/5 px-4 py-3 text-sm font-medium text-sand-100 outline-none transition-colors placeholder:text-sand-100/35 focus:border-gold-500';
@@ -81,7 +82,7 @@ export default function BookingCreate({ tour, initial, departures = [] }) {
                                 {departures.length > 0 ? (
                                     <div>
                                         <label htmlFor="departure_id" className={labelClass}>{t('booking.chooseDeparture')}</label>
-                                        <select
+                                        <Select
                                             id="departure_id"
                                             className={fieldClass}
                                             value={data.departure_id}
@@ -98,7 +99,7 @@ export default function BookingCreate({ tour, initial, departures = [] }) {
                                                         : `${departure.seats_remaining} ${t('booking.seatsLeft')}`}
                                                 </option>
                                             ))}
-                                        </select>
+                                        </Select>
                                         <FieldError message={errors.departure_id ?? errors.travel_date} />
                                         {selectedDeparture && <p className="mt-1.5 text-xs leading-relaxed text-sand-100/55">{t('booking.holdNote')}</p>}
                                     </div>
@@ -109,7 +110,7 @@ export default function BookingCreate({ tour, initial, departures = [] }) {
                                             id="travel_date"
                                             type="date"
                                             min={today}
-                                            className={`${fieldClass} [color-scheme:dark]`}
+                                            className={`${fieldClass}`}
                                             value={data.travel_date}
                                             onChange={(event) => setData('travel_date', event.target.value)}
                                         />
