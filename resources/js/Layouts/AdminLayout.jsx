@@ -12,6 +12,8 @@ export default function AdminLayout({ children, title }) {
     const { props, url } = usePage();
     const user = props.auth?.user ?? null;
     const flash = props.flash?.success ?? null;
+    const errorFlash = props.flash?.error ?? null;
+    const statusError = props.errors?.status ?? null;
 
     const links = [
         { label: t('admin.nav.dashboard'), href: '/admin', active: url === '/admin' },
@@ -90,6 +92,16 @@ export default function AdminLayout({ children, title }) {
                         {flash && (
                             <p className="mb-4 rounded-xl bg-turquoise-600/15 px-4 py-2.5 text-sm font-bold text-ink-900 ring-1 ring-turquoise-600/50">
                                 {t('admin.saved')}
+                            </p>
+                        )}
+                        {errorFlash === 'tour_has_bookings' && (
+                            <p role="alert" className="mb-4 rounded-xl bg-red-500/10 px-4 py-2.5 text-sm font-bold text-red-700 ring-1 ring-red-500/40">
+                                {t('admin.tourHasBookings')}
+                            </p>
+                        )}
+                        {statusError && (
+                            <p role="alert" className="mb-4 rounded-xl bg-red-500/10 px-4 py-2.5 text-sm font-bold text-red-700 ring-1 ring-red-500/40">
+                                {t('admin.notEnoughSeats')}
                             </p>
                         )}
                         {children}

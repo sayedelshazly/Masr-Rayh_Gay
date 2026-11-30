@@ -16,7 +16,10 @@ class TourController extends Controller
     {
         $filters = $request->only(['search', 'destination', 'type', 'max_price', 'sort']);
 
-        $tours = Tour::active()
+        $paginator = Tour::active()
+            ->select(['id', 'destination_id', 'slug', 'image', 'title_ar', 'title_en', 'summary_ar', 'summary_en',
+                'duration_days', 'duration_nights', 'price', 'old_price', 'currency', 'rating', 'reviews_count',
+                'type', 'is_featured', 'is_active'])
             ->with('destination')
             ->when($filters['search'] ?? null, function ($query, $search) {
                 $query->where(function ($query) use ($search) {
@@ -48,12 +51,20 @@ class TourController extends Controller
                     default => $query->orderByDesc('is_featured')->orderByDesc('rating'),
                 };
             })
-            ->get();
+            ->paginate(12)
+            ->withQueryString();
+
+        $tours = $paginator->getCollection();
 
         Tour::applyRealRatings($tours);
 
         return Inertia::render('Tours/Index', [
             'tours' => $tours,
+            'pagination' => [
+                'current_page' => $paginator->currentPage(),
+                'last_page' => $paginator->lastPage(),
+                'total' => $paginator->total(),
+            ],
             'destinations' => Destination::ordered()->get(['id', 'slug', 'name_ar', 'name_en']),
             'types' => Tour::TYPES,
             'filters' => [
@@ -94,8 +105,7 @@ class TourController extends Controller
             'tour' => $tour,
             'reviews' => $reviews,
             'seo' => Seo::forTour($tour, $reviews->isNotEmpty()),
-            'departures' => $tour->departures()->upcoming()->get()
-                ->map(fn (TourDeparture $departure) => $departure->toPublicArray()),
+            'departures' => TourDeparture::publicList($tour->departures()->upcoming()->get()),
             'relatedTours' => $related,
         ]);
     }

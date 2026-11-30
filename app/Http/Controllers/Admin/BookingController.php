@@ -64,7 +64,26 @@ class BookingController extends Controller
             'status' => ['required', Rule::in(Booking::STATUSES)],
         ]);
 
-        $booking->update(['status' => $validated['status']]);
+        $newStatus = $validated['status'];
+
+        \Illuminate\Support\Facades\DB::transaction(function () use ($booking, $newStatus) {
+            $live = in_array($newStatus, [Booking::STATUS_PENDING, Booking::STATUS_CONFIRMED], true);
+
+            if ($live && $booking->departure_id) {
+                // Lock the departure so two admins (or an admin and a guest)
+                // can never both take the last seats.
+                $departure = \App\Models\TourDeparture::whereKey($booking->departure_id)->lockForUpdate()->first();
+                $party = $booking->adults + $booking->children;
+
+                if ($departure && $party > $departure->seatsRemaining($booking->id)) {
+                    throw \Illuminate\Validation\ValidationException::withMessages([
+                        'status' => 'Not enough seats left on this departure for this booking (المقاعد المتبقية لا تكفي).',
+                    ]);
+                }
+            }
+
+            $booking->update(['status' => $newStatus]);
+        });
 
         return back();
     }

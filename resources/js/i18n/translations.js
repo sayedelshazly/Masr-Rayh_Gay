@@ -828,6 +828,8 @@ export const translations = {
             editDestination: 'تعديل وجهة',
             toursCount: 'رحلات',
             saved: 'تم الحفظ بنجاح.',
+            tourHasBookings: 'الرحلة دي عليها حجوزات فمقدرناش نمسحها (عشان الحجوزات متضيعش). اتقفلت من الموقع بدل المسح.',
+            notEnoughSeats: 'المقاعد المتبقية في الموعد ده مش كفاية للحجز ده، فمقدرناش نغيّر حالته.',
         },
     },
 
@@ -1625,6 +1627,8 @@ export const translations = {
             editDestination: 'Edit destination',
             toursCount: 'tours',
             saved: 'Saved successfully.',
+            tourHasBookings: 'This tour has bookings, so it was not deleted (to keep the orders). It was hidden from the site instead.',
+            notEnoughSeats: 'Not enough seats left on this departure for this booking, so its status was not changed.',
         },
     },
 };

@@ -60,7 +60,9 @@ Route::get('/tours/{tour:slug}/book', [BookingController::class, 'create'])->nam
 Route::post('/tours/{tour:slug}/bookings', [BookingController::class, 'store'])
     ->middleware('throttle:60,1')
     ->name('bookings.store');
-Route::get('/booking/{booking:reference}', [BookingController::class, 'show'])->name('bookings.show');
+Route::get('/booking/{booking:reference}', [BookingController::class, 'show'])
+    ->middleware('throttle:60,1')
+    ->name('bookings.show');
 Route::post('/booking/{booking:reference}/review', [ReviewController::class, 'store'])
     ->middleware('throttle:30,1')
     ->name('bookings.review');

@@ -21,8 +21,7 @@ class BookingController extends Controller
 
         $tour->load('destination');
 
-        $departures = $tour->departures()->upcoming()->get()
-            ->map(fn (TourDeparture $departure) => $departure->toPublicArray());
+        $departures = collect(TourDeparture::publicList($tour->departures()->upcoming()->get()));
 
         return Inertia::render('Bookings/Create', [
             'tour' => $tour,
@@ -60,8 +59,11 @@ class BookingController extends Controller
         // A booking always needs a date: either a scheduled departure or a
         // free travel date. The error lands on the field the checkout
         // actually shows, so the traveller is never left without a message.
-        if (empty($validated['departure_id']) && empty($validated['travel_date'])) {
-            $needsDeparture = $tour->departures()->upcoming()->exists();
+        $needsDeparture = $tour->departures()->upcoming()->exists();
+
+        // A tour with scheduled departures only sells those seats: a free
+        // travel date would sidestep the seat count and overbook the trip.
+        if (empty($validated['departure_id']) && ($needsDeparture || empty($validated['travel_date']))) {
 
             throw ValidationException::withMessages([
                 ($needsDeparture ? 'departure_id' : 'travel_date') => $locale === 'en'

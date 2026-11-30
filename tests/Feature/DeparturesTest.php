@@ -174,7 +174,8 @@ class DeparturesTest extends TestCase
         ]);
         $freeDate->forceFill(['created_at' => now()->subHours(3)])->save();
 
-        $this->assertSame(0, $departure->fresh()->seatsRemaining());
+        // A stale hold frees its seats at once, even before the cleanup command runs.
+        $this->assertSame(2, $departure->fresh()->seatsRemaining());
 
         Artisan::call('bookings:expire-holds');
 
@@ -215,5 +216,54 @@ class DeparturesTest extends TestCase
             ->delete(route('admin.tours.departures.destroy', [$tour, $departure]))
             ->assertRedirect(route('admin.tours.edit', $tour));
         $this->assertSame(0, TourDeparture::whereKey($departure->id)->count());
+    }
+
+    public function test_a_tour_with_departures_cannot_be_booked_on_a_free_date(): void
+    {
+        $tour = $this->tour();
+        $this->departureFor($tour, 2);
+
+        $this->post(route('bookings.store', $tour), $this->guestPayload([
+            'travel_date' => now()->addDays(20)->format('Y-m-d'),
+        ]))->assertSessionHasErrors('departure_id');
+
+        $this->assertSame(0, Booking::count());
+    }
+
+    public function test_admin_cannot_reactivate_a_booking_onto_a_full_departure(): void
+    {
+        $tour = $this->tour();
+        $departure = $this->departureFor($tour, 2);
+        $make = fn (string $status, string $email) => Booking::create([
+            'tour_id' => $tour->id, 'departure_id' => $departure->id,
+            'customer_name' => 'G', 'customer_email' => $email, 'customer_phone' => '0100 000 0000',
+            'travel_date' => $departure->date, 'adults' => 2, 'children' => 0,
+            'total_price' => 3700, 'status' => $status, 'locale' => 'en',
+        ]);
+        $cancelled = $make(Booking::STATUS_CANCELLED, 'a@example.com');
+        $make(Booking::STATUS_CONFIRMED, 'b@example.com');
+
+        $admin = \App\Models\User::factory()->create(['is_admin' => true]);
+        $this->actingAs($admin)
+            ->patch(route('admin.bookings.status', $cancelled), ['status' => 'confirmed'])
+            ->assertSessionHasErrors('status');
+
+        $this->assertSame(Booking::STATUS_CANCELLED, $cancelled->fresh()->status);
+    }
+
+    public function test_deleting_a_tour_with_bookings_keeps_the_bookings(): void
+    {
+        $tour = $this->tour();
+        $booking = Booking::create([
+            'tour_id' => $tour->id, 'customer_name' => 'K', 'customer_email' => 'k@example.com',
+            'customer_phone' => '0100 000 0000', 'travel_date' => now()->addDays(5),
+            'adults' => 1, 'children' => 0, 'total_price' => 1850, 'status' => 'pending', 'locale' => 'en',
+        ]);
+
+        $admin = \App\Models\User::factory()->create(['is_admin' => true]);
+        $this->actingAs($admin)->delete(route('admin.tours.destroy', $tour));
+
+        $this->assertNotNull($booking->fresh());
+        $this->assertFalse((bool) $tour->fresh()->is_active);
     }
 }

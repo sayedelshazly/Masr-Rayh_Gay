@@ -16,7 +16,9 @@ class TourController extends Controller
 {
     public function index(): Response
     {
-        $tours = Tour::with('destination:id,slug,name_ar,name_en')
+        $tours = Tour::select(['id', 'destination_id', 'slug', 'image', 'title_ar', 'title_en', 'price', 'currency', 'type',
+                'duration_days', 'rating', 'reviews_count', 'is_featured', 'is_active'])
+            ->with('destination:id,slug,name_ar,name_en')
             ->orderByDesc('is_featured')
             ->orderBy('title_en')
             ->get();
@@ -71,6 +73,14 @@ class TourController extends Controller
 
     public function destroy(Tour $tour): RedirectResponse
     {
+        // Deleting a tour cascades to its bookings in the database, which
+        // would wipe real customer orders. Keep them: hide the tour instead.
+        if ($tour->bookings()->exists()) {
+            $tour->update(['is_active' => false]);
+
+            return redirect()->route('admin.tours.index')->with('error', 'tour_has_bookings');
+        }
+
         $tour->delete();
 
         return redirect()->route('admin.tours.index');
