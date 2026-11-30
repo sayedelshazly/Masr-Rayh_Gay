@@ -75,7 +75,7 @@ export default function BookingCreate({ tour, initial, departures = [] }) {
                     <SpamTrap value={data.website} onChange={(value) => setData('website', value)} />
                     <div className="grid items-start gap-10 lg:grid-cols-[1fr_340px]">
                         {/* Booking form */}
-                        <div className="rounded-lg bg-nile-950/70 p-6 shadow-lg shadow-black/25 ring-1 ring-white/10 backdrop-blur sm:p-8">
+                        <div className="relative z-20 rounded-lg bg-nile-950/70 p-6 shadow-lg shadow-black/25 ring-1 ring-white/10 backdrop-blur sm:p-8">
                             <h2 className="font-display text-xl font-bold text-sand-100">{t('booking.formTitle')}</h2>
 
                             <div className="mt-6 grid gap-5 sm:grid-cols-3">

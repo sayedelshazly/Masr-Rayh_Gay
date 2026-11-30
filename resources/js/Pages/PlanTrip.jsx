@@ -116,7 +116,7 @@ export default function PlanTrip({ destinations = [], submitted = false, prefill
                         </Reveal>
                     ) : (
                         <Reveal>
-                            <form onSubmit={submit} className="rounded-lg bg-nile-950/70 p-6 shadow-lg shadow-black/25 ring-1 ring-white/10 backdrop-blur sm:p-8">
+                            <form onSubmit={submit} className="relative z-20 rounded-lg bg-nile-950/70 p-6 shadow-lg shadow-black/25 ring-1 ring-white/10 backdrop-blur sm:p-8">
                                 <SpamTrap value={form.data.website} onChange={(value) => form.setData('website', value)} />
                                 <span className={labelClass}>{t('planTrip.destinationsLabel')}</span>
                                 <div className="mt-2.5 flex flex-wrap gap-2">

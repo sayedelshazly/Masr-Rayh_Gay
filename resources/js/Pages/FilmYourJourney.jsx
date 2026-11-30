@@ -172,7 +172,7 @@ export default function FilmYourJourney({ packages, tours, initial, submitted })
                     </Reveal>
 
                     <Reveal delay={120} className="lg:col-span-3">
-                        <div className="rounded-lg bg-nile-950/75 p-6 shadow-xl shadow-black/30 ring-1 ring-white/10 backdrop-blur sm:p-8">
+                        <div className="relative z-20 rounded-lg bg-nile-950/75 p-6 shadow-xl shadow-black/30 ring-1 ring-white/10 backdrop-blur sm:p-8">
                             {!filmEnabled ? (
                                 <div className="py-8 text-center">
                                     <p className="font-glyph text-5xl text-gold-300">𓋹</p>

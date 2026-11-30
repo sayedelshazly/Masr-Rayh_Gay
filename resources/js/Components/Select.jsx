@@ -162,7 +162,7 @@ export default function Select({
     };
 
     return (
-        <div ref={wrapRef} className="relative">
+        <div ref={wrapRef} className={`relative ${open ? 'z-40' : ''}`}>
             <button
                 ref={buttonRef}
                 id={buttonId}

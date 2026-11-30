@@ -74,7 +74,7 @@ export default function ToursIndex({ tours, pagination, destinations, types, fil
             <Reveal>
             <section className="mx-auto max-w-7xl px-4 pb-16 sm:px-6">
                 {/* Filters — every change re-queries the server (Inertia, state preserved) */}
-                <div className="grid gap-3 rounded-lg bg-nile-950/70 p-4 shadow-lg shadow-black/25 ring-1 ring-white/10 backdrop-blur sm:grid-cols-2 lg:grid-cols-6">
+                <div className="relative z-30 grid gap-3 rounded-lg bg-nile-950/70 p-4 shadow-lg shadow-black/25 ring-1 ring-white/10 backdrop-blur sm:grid-cols-2 lg:grid-cols-6">
                     <input
                         type="search"
                         value={search}
