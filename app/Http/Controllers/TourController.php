@@ -14,9 +14,12 @@ class TourController extends Controller
 {
     public function index(Request $request): Response
     {
-        $filters = $request->only(['search', 'destination', 'type', 'max_price', 'sort']);
+        $filters = $request->only(['search', 'destination', 'type', 'max_price', 'duration', 'sort']);
 
-        $tours = Tour::active()
+        $paginator = Tour::active()
+            ->select(['id', 'destination_id', 'slug', 'image', 'title_ar', 'title_en', 'summary_ar', 'summary_en',
+                'duration_days', 'duration_nights', 'price', 'old_price', 'currency', 'rating', 'reviews_count',
+                'type', 'is_featured', 'is_active'])
             ->with('destination')
             ->when($filters['search'] ?? null, function ($query, $search) {
                 $query->where(function ($query) use ($search) {
@@ -39,6 +42,14 @@ class TourController extends Controller
             ->when($filters['max_price'] ?? null, function ($query, $maxPrice) {
                 $query->where('price', '<=', (float) $maxPrice);
             })
+            ->when($filters['duration'] ?? null, function ($query, $duration) {
+                match ($duration) {
+                    'day' => $query->where('duration_days', 1),
+                    '2-3' => $query->whereBetween('duration_days', [2, 3]),
+                    '4+' => $query->where('duration_days', '>=', 4),
+                    default => null,
+                };
+            })
             ->when($filters['sort'] ?? 'featured', function ($query, $sort) {
                 match ($sort) {
                     'price_asc' => $query->orderBy('price'),
@@ -48,12 +59,21 @@ class TourController extends Controller
                     default => $query->orderByDesc('is_featured')->orderByDesc('rating'),
                 };
             })
-            ->get();
+            ->paginate(12)
+            ->withQueryString();
+
+        $tours = $paginator->getCollection();
 
         Tour::applyRealRatings($tours);
 
         return Inertia::render('Tours/Index', [
+            'seo' => Seo::page('رحلات في مصر - Egypt Tours', 'رحلات يومية وعدة أيام في القاهرة والأقصر وأسوان والبحر الأحمر، بأسعار واضحة ومرشدين مصريين. | Day trips and multi-day tours across Egypt with expert local guides.', null),
             'tours' => $tours,
+            'pagination' => [
+                'current_page' => $paginator->currentPage(),
+                'last_page' => $paginator->lastPage(),
+                'total' => $paginator->total(),
+            ],
             'destinations' => Destination::ordered()->get(['id', 'slug', 'name_ar', 'name_en']),
             'types' => Tour::TYPES,
             'filters' => [
@@ -61,6 +81,7 @@ class TourController extends Controller
                 'destination' => $filters['destination'] ?? '',
                 'type' => $filters['type'] ?? '',
                 'max_price' => $filters['max_price'] ?? '',
+                'duration' => in_array($filters['duration'] ?? '', ['day', '2-3', '4+'], true) ? $filters['duration'] : '',
                 'sort' => $filters['sort'] ?? 'featured',
             ],
         ]);
@@ -94,8 +115,7 @@ class TourController extends Controller
             'tour' => $tour,
             'reviews' => $reviews,
             'seo' => Seo::forTour($tour, $reviews->isNotEmpty()),
-            'departures' => $tour->departures()->upcoming()->get()
-                ->map(fn (TourDeparture $departure) => $departure->toPublicArray()),
+            'departures' => TourDeparture::publicList($tour->departures()->upcoming()->get()),
             'relatedTours' => $related,
         ]);
     }

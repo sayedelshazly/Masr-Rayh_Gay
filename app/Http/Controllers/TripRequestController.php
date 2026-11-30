@@ -7,6 +7,7 @@ use App\Models\TripRequest;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
+use App\Support\Seo;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -16,6 +17,7 @@ class TripRequestController extends Controller
     public function create(Request $request): Response
     {
         return Inertia::render('PlanTrip', [
+            'seo' => Seo::page('صمم رحلتك - Design your trip', 'قولنا وجهتك وميزانيتك واهتماماتك ونجهزلك رحلة على مقاسك. | Tell us your plans and budget and we will design your trip.'),
             'destinations' => Destination::ordered()->get(['id', 'slug', 'name_ar', 'name_en', 'image']),
             'submitted' => $request->session()->get('trip_request_submitted', false),
             'prefill' => $request->user() ? [

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Support\Guides;
+use App\Support\Seo;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -13,6 +14,7 @@ class GuidesController extends Controller
         $guides = Guides::all();
 
         return Inertia::render('Guides/Index', [
+            'seo' => Seo::page('المرشدين - Our guides', 'تعرف على مرشدينا المصريين الخبراء. | Meet our expert Egyptian guides.'),
             'guides' => $guides,
             'totals' => [
                 'guides' => count($guides),

@@ -230,11 +230,17 @@ class Booking extends Model
     /** The live hold window: the admin setting wins over the default. */
     public static function holdMinutes(): int
     {
-        if (! \Illuminate\Support\Facades\Schema::hasTable('site_settings')) {
-            return self::HOLD_MINUTES;
+        static $minutes = null;
+
+        if ($minutes !== null && ! app()->runningUnitTests()) {
+            return $minutes;
         }
 
-        return (int) (SiteSetting::singleton()->hold_minutes ?: self::HOLD_MINUTES);
+        if (! \Illuminate\Support\Facades\Schema::hasTable('site_settings')) {
+            return $minutes = self::HOLD_MINUTES;
+        }
+
+        return $minutes = (int) (SiteSetting::singleton()->hold_minutes ?: self::HOLD_MINUTES);
     }
 
     /** Post-trip contributions (reviews, gallery photos) share one rule. */
@@ -251,6 +257,17 @@ class Booking extends Model
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
+    }
+
+    /** Bookings that currently hold seats: confirmed, or pending inside the hold window. */
+    public function scopeHoldingSeats(Builder $query): Builder
+    {
+        $cutoff = now()->subMinutes(static::holdMinutes());
+
+        return $query->where(function (Builder $query) use ($cutoff) {
+            $query->where('status', self::STATUS_CONFIRMED)
+                ->orWhere(fn (Builder $query) => $query->where('status', self::STATUS_PENDING)->where('created_at', '>', $cutoff));
+        });
     }
 
     public function scopeForReference(Builder $query, string $reference): Builder

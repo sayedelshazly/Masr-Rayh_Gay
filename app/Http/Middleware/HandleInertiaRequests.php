@@ -51,6 +51,7 @@ class HandleInertiaRequests extends Middleware
             'announcement' => fn () => ($current = Announcement::current())
                 ? $current->only('id', 'text_ar', 'text_en', 'link', 'updated_at')
                 : null,
+            'formToken' => fn () => \App\Http\Middleware\RejectSpam::token(),
             'flash' => [
                 'success' => $request->session()->get('success'),
                 'error' => $request->session()->get('error'),

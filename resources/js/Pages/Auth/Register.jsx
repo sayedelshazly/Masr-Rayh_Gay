@@ -1,4 +1,6 @@
-import { Head, Link, useForm } from '@inertiajs/react';
+import { Head, Link, useForm, usePage } from '@inertiajs/react';
+import SpamTrap, { spamFields } from '../../Components/SpamTrap';
+
 import AppLayout from '../../Layouts/AppLayout';
 import AuthShell from '../../Components/AuthShell';
 import { useLocale } from '../../i18n/LocaleContext';
@@ -24,6 +26,7 @@ export default function Register() {
         password: '',
         password_confirmation: '',
         locale,
+        ...spamFields(usePage().props),
     });
 
     transform((formData) => ({ ...formData, locale }));
@@ -47,6 +50,7 @@ export default function Register() {
                 </div>
 
                 <form onSubmit={submit} noValidate className="mt-7 space-y-5">
+                    <SpamTrap value={data.website} onChange={(value) => setData('website', value)} />
                     <div className="auth-rise" style={{ animationDelay: '190ms' }}>
                         <label htmlFor="name" className={labelClass}>{t('auth.name')}</label>
                         <input

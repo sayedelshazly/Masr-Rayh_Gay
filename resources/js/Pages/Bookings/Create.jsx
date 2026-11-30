@@ -1,9 +1,12 @@
-import { Head, Link, useForm } from '@inertiajs/react';
+import { Head, Link, useForm, usePage } from '@inertiajs/react';
+import SpamTrap, { spamFields } from '../../Components/SpamTrap';
+
 import AppLayout from '../../Layouts/AppLayout';
 import Reveal from '../../Components/Reveal';
 import { DurationLabel } from '../../Components/TourCard';
 import { useLocale } from '../../i18n/LocaleContext';
 import { formatPrice, formatShortDate, formatTimeLabel, localized } from '../../lib/format';
+import Select from '../../Components/Select';
 
 const fieldClass =
     'w-full rounded-md border border-sand-100/20 bg-white/5 px-4 py-3 text-sm font-medium text-sand-100 outline-none transition-colors placeholder:text-sand-100/35 focus:border-gold-500';
@@ -32,6 +35,7 @@ export default function BookingCreate({ tour, initial, departures = [] }) {
         children: initial?.children ?? 0,
         notes: '',
         locale,
+        ...spamFields(usePage().props),
     });
 
     transform((formData) => ({ ...formData, locale }));
@@ -68,16 +72,17 @@ export default function BookingCreate({ tour, initial, departures = [] }) {
 
             <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
                 <form onSubmit={submit} noValidate>
+                    <SpamTrap value={data.website} onChange={(value) => setData('website', value)} />
                     <div className="grid items-start gap-10 lg:grid-cols-[1fr_340px]">
                         {/* Booking form */}
-                        <div className="rounded-lg bg-nile-950/70 p-6 shadow-lg shadow-black/25 ring-1 ring-white/10 backdrop-blur sm:p-8">
+                        <div className="relative z-20 rounded-lg bg-nile-950/70 p-6 shadow-lg shadow-black/25 ring-1 ring-white/10 backdrop-blur sm:p-8">
                             <h2 className="font-display text-xl font-bold text-sand-100">{t('booking.formTitle')}</h2>
 
                             <div className="mt-6 grid gap-5 sm:grid-cols-3">
                                 {departures.length > 0 ? (
                                     <div>
                                         <label htmlFor="departure_id" className={labelClass}>{t('booking.chooseDeparture')}</label>
-                                        <select
+                                        <Select
                                             id="departure_id"
                                             className={fieldClass}
                                             value={data.departure_id}
@@ -94,7 +99,7 @@ export default function BookingCreate({ tour, initial, departures = [] }) {
                                                         : `${departure.seats_remaining} ${t('booking.seatsLeft')}`}
                                                 </option>
                                             ))}
-                                        </select>
+                                        </Select>
                                         <FieldError message={errors.departure_id ?? errors.travel_date} />
                                         {selectedDeparture && <p className="mt-1.5 text-xs leading-relaxed text-sand-100/55">{t('booking.holdNote')}</p>}
                                     </div>
@@ -105,7 +110,7 @@ export default function BookingCreate({ tour, initial, departures = [] }) {
                                             id="travel_date"
                                             type="date"
                                             min={today}
-                                            className={`${fieldClass} [color-scheme:dark]`}
+                                            className={`${fieldClass}`}
                                             value={data.travel_date}
                                             onChange={(event) => setData('travel_date', event.target.value)}
                                         />

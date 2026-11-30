@@ -29,11 +29,12 @@ class MyBookingController extends Controller
             ->get()
             ->each(function (Booking $booking) {
                 $booking->setAttribute('can_review', $booking->canBeReviewed() && $booking->review === null);
-                $booking->setAttribute('can_share_photos', $booking->canSharePhotos());
+                $booking->setAttribute('can_share_photos', $booking->canSharePhotos() && config('app.photo_uploads'));
                 $booking->setAttribute('has_review', $booking->review !== null);
             });
 
         return Inertia::render('Bookings/Mine', [
+            'seo' => \App\Support\Seo::page('حجوزاتي', null, null, true),
             'bookings' => $bookings,
         ]);
     }

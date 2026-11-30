@@ -1,6 +1,7 @@
 import { useLocale } from '../i18n/LocaleContext';
 import { formatPrice, localized } from '../lib/format';
 import Button from './Button';
+import Picture from './Picture';
 
 /** Duration label: "1 day" / "3 days · 2 nights" (localized via common strings). */
 export function DurationLabel({ tour, className = '' }) {
@@ -27,7 +28,8 @@ export default function TourCard({ tour }) {
             <div className="relative flex h-44 items-end overflow-hidden p-4">
                 {photo ? (
                     <>
-                        <img
+                        <Picture
+                            sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
                             src={photo}
                             alt={localized(tour, 'title', locale)}
                             loading="lazy"
@@ -71,8 +73,8 @@ export default function TourCard({ tour }) {
                     {localized(tour, 'summary', locale)}
                 </p>
 
-                <div className="mt-4 flex items-end justify-between border-t border-white/10 pt-4">
-                    <p className="text-sm text-sand-100/60">
+                <div className="mt-4 flex items-end justify-between gap-3 border-t border-white/10 pt-4">
+                    <p className="min-w-0 text-sm text-sand-100/60">
                         {tour.old_price && (
                             <span className="me-2 text-xs line-through">
                                 {formatPrice(tour.old_price, locale)}
@@ -84,7 +86,7 @@ export default function TourCard({ tour }) {
                         {t('common.currency')}
                         <span className="block text-xs text-sand-100/50">{t('common.perPerson')}</span>
                     </p>
-                    <Button href={`/tours/${tour.slug}`} className="px-4">
+                    <Button href={`/tours/${tour.slug}`} className="shrink-0 px-4">
                         {t('common.viewDetails')}
                     </Button>
                 </div>

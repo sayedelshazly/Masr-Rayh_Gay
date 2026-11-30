@@ -3,6 +3,7 @@ import { Head, Link, router } from '@inertiajs/react';
 import AdminLayout from '../../../Layouts/AdminLayout';
 import BookingsTable from '../../../Components/Admin/BookingsTable';
 import { useLocale } from '../../../i18n/LocaleContext';
+import Select from '../../../Components/Select';
 
 export default function Index({ bookings, statuses, filters }) {
     const { t } = useLocale();
@@ -36,7 +37,7 @@ export default function Index({ bookings, statuses, filters }) {
                 </label>
                 <label>
                     <span className="mb-1 block text-xs font-bold text-ink/55">{t('admin.table.status')}</span>
-                    <select
+                    <Select tone="light"
                         value={status}
                         onChange={(e) => {
                             setStatus(e.target.value);
@@ -50,7 +51,7 @@ export default function Index({ bookings, statuses, filters }) {
                                 {t(`admin.statuses.${s}`)}
                             </option>
                         ))}
-                    </select>
+                    </Select>
                 </label>
                 <button
                     type="submit"

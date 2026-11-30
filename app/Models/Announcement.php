@@ -19,6 +19,13 @@ class Announcement extends Model
     /** The single editable announcement, created on first use. */
     public static function singleton(): self
     {
+        return app()->bound('masr.announcement')
+            ? app('masr.announcement')
+            : tap(static::loadSingleton(), fn ($m) => app()->instance('masr.announcement', $m));
+    }
+
+    private static function loadSingleton(): self
+    {
         return static::firstOrCreate([], [
             'text_ar' => '',
             'text_en' => '',

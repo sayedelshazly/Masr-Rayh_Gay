@@ -4,6 +4,7 @@ import Reveal from '../../Components/Reveal';
 import Button from '../../Components/Button';
 import { useLocale } from '../../i18n/LocaleContext';
 import { localized } from '../../lib/format';
+import Picture from '../../Components/Picture';
 
 export default function GuidesIndex({ guides, totals }) {
     const { t, locale } = useLocale();
@@ -44,7 +45,7 @@ export default function GuidesIndex({ guides, totals }) {
                     {guides.map((guide, index) => (
                         <Reveal key={guide.slug} delay={(index % 4) * 80}>
                             <article className="group relative h-80 overflow-hidden rounded-lg shadow-lg shadow-black/30 ring-1 ring-white/10 transition hover:ring-gold-500/60">
-                                <img
+                                <Picture
                                     src={guide.image}
                                     alt={localized(guide, 'name', locale)}
                                     loading="lazy"

@@ -28,6 +28,7 @@ return Application::configure(basePath: dirname(__DIR__))
 
         $middleware->alias([
             'admin' => EnsureAdmin::class,
+            'spam' => \App\Http\Middleware\RejectSpam::class,
         ]);
 
         $middleware->redirectGuestsTo(fn (Request $request) => route('login'));

@@ -9,6 +9,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
+use App\Support\Seo;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -21,10 +22,10 @@ class BookingController extends Controller
 
         $tour->load('destination');
 
-        $departures = $tour->departures()->upcoming()->get()
-            ->map(fn (TourDeparture $departure) => $departure->toPublicArray());
+        $departures = collect(TourDeparture::publicList($tour->departures()->upcoming()->get()));
 
         return Inertia::render('Bookings/Create', [
+            'seo' => Seo::page('حجز رحلة', null, null, true),
             'tour' => $tour,
             'departures' => $departures,
             'initial' => [
@@ -60,8 +61,11 @@ class BookingController extends Controller
         // A booking always needs a date: either a scheduled departure or a
         // free travel date. The error lands on the field the checkout
         // actually shows, so the traveller is never left without a message.
-        if (empty($validated['departure_id']) && empty($validated['travel_date'])) {
-            $needsDeparture = $tour->departures()->upcoming()->exists();
+        $needsDeparture = $tour->departures()->upcoming()->exists();
+
+        // A tour with scheduled departures only sells those seats: a free
+        // travel date would sidestep the seat count and overbook the trip.
+        if (empty($validated['departure_id']) && ($needsDeparture || empty($validated['travel_date']))) {
 
             throw ValidationException::withMessages([
                 ($needsDeparture ? 'departure_id' : 'travel_date') => $locale === 'en'
@@ -143,9 +147,10 @@ class BookingController extends Controller
         $booking->load(['tour.destination', 'departure', 'review', 'galleryPhotos']);
 
         return Inertia::render('Bookings/Show', [
+            'seo' => Seo::page('تأكيد الحجز', null, null, true),
             'booking' => $booking,
             'canReview' => $booking->canBeReviewed() && $booking->review === null,
-            'canSharePhotos' => $booking->canSharePhotos(),
+            'canSharePhotos' => $booking->canSharePhotos() && config('app.photo_uploads'),
             'photos' => $booking->galleryPhotos->map(fn ($photo) => [
                 'id' => $photo->id,
                 'url' => $photo->url(),

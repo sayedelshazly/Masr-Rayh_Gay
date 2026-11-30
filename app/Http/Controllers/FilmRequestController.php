@@ -6,6 +6,7 @@ use App\Models\FilmRequest;
 use App\Models\Tour;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use App\Support\Seo;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -17,6 +18,7 @@ class FilmRequestController extends Controller
         $tours = Tour::active()->orderBy('title_ar')->get(['id', 'slug', 'title_ar', 'title_en']);
 
         return Inertia::render('FilmYourJourney', [
+            'seo' => Seo::page('صور رحلتك - Film your journey', 'فريق تصوير يوثق رحلتك في مصر بفيديو سينمائي. | A film crew captures your Egypt journey as a cinematic video.'),
             'packages' => collect(array_keys(FilmRequest::PACKAGES))
                 ->map(fn (string $key) => ['key' => $key, 'price' => FilmRequest::PACKAGES[$key]])
                 ->all(),

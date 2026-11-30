@@ -2,6 +2,7 @@ import { Link } from '@inertiajs/react';
 import { useLocale } from '../i18n/LocaleContext';
 import { formatPrice, localized } from '../lib/format';
 import { DurationLabel } from './TourCard';
+import Picture from './Picture';
 
 /**
  * Full-bleed image tour card — the same language as the destination
@@ -22,7 +23,8 @@ export default function TourImageCard({ tour }) {
             className="group relative block h-full overflow-hidden rounded-lg shadow-2xl shadow-black/40 ring-1 ring-white/10"
         >
             {photo ? (
-                <img
+                <Picture
+                            sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
                     src={photo}
                     alt={localized(tour, 'title', locale)}
                     loading="lazy"
@@ -66,10 +68,10 @@ export default function TourImageCard({ tour }) {
                     <span aria-hidden="true" className="text-gold-500">•</span>
                     <span>{t(`tours.types.${tour.type}`)}</span>
                 </span>
-                <span className="mt-4 flex items-end justify-between border-t border-sand-100/20 pt-3.5">
-                    <span>
+                <span className="mt-4 flex items-end justify-between gap-3 border-t border-sand-100/20 pt-3.5">
+                    <span className="min-w-0">
                         {tour.old_price && (
-                            <span className="me-2 text-xs text-sand-100/60 line-through">
+                            <span className="block text-xs text-sand-100/60 line-through">
                                 {formatPrice(tour.old_price, locale)}
                             </span>
                         )}
@@ -79,9 +81,9 @@ export default function TourImageCard({ tour }) {
                         <span className="text-xs text-sand-100/70">{t('common.currency')}</span>
                         <span className="block text-[11px] text-sand-100/55">{t('common.perPerson')}</span>
                     </span>
-                    <span className="font-subhead inline-flex items-center gap-1.5 rounded-md bg-gold-500 px-4 py-2 text-xs font-bold text-ink-900 transition-colors duration-150 ease-stone group-hover:bg-gold-300">
+                    <span className="font-subhead inline-flex min-h-9 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-md bg-gold-500 px-3 py-2 text-xs font-bold text-ink-900 transition-colors duration-150 ease-stone group-hover:bg-gold-300 sm:px-4">
                         {t('common.viewDetails')}
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-3.5 w-3.5 rtl:-scale-x-100">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-3.5 w-3.5 shrink-0 rtl:-scale-x-100">
                             <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5 21 12l-7.5 7.5M21 12H3" />
                         </svg>
                     </span>

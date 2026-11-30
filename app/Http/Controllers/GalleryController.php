@@ -7,6 +7,7 @@ use App\Models\GalleryPhoto;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\ValidationException;
+use App\Support\Seo;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -32,7 +33,10 @@ class GalleryController extends Controller
                 ],
             ]);
 
-        return Inertia::render('Gallery/Index', ['photos' => $photos]);
+        return Inertia::render('Gallery/Index', [
+            'photos' => $photos,
+            'seo' => Seo::page('معرض الصور - Gallery', 'صور حقيقية من رحلات مسافرينا. | Real photos from our travellers\' trips.'),
+        ]);
     }
 
     /**
@@ -42,7 +46,7 @@ class GalleryController extends Controller
      */
     public function store(Request $request, Booking $booking): RedirectResponse
     {
-        abort_if(! \App\Models\SiteSetting::singleton()->photos_enabled, 403);
+        abort_if(! config('app.photo_uploads') || ! \App\Models\SiteSetting::singleton()->photos_enabled, 403);
         abort_unless($booking->canSharePhotos(), 422);
 
         if ($booking->galleryPhotos()->count() >= GalleryPhoto::MAX_PER_BOOKING) {

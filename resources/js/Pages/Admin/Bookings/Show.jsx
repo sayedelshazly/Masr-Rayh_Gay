@@ -4,6 +4,7 @@ import AdminLayout from '../../../Layouts/AdminLayout';
 import StatusBadge from '../../../Components/Admin/StatusBadge';
 import { useLocale } from '../../../i18n/LocaleContext';
 import { formatPrice, localized } from '../../../lib/format';
+import Select from '../../../Components/Select';
 
 function Row({ label, children }) {
     return (
@@ -81,7 +82,7 @@ export default function Show({ booking, statuses, whatsappUrl, whatsappTemplates
 
                 <section className="h-fit rounded-2xl bg-white p-6 shadow-sm ring-1 ring-sand">
                     <h3 className="font-display text-base font-bold text-lapis-deep">{t('admin.changeStatus')}</h3>
-                    <select
+                    <Select tone="light"
                         value={status}
                         onChange={(e) => setStatus(e.target.value)}
                         className="mt-3 w-full rounded-lg border border-sand bg-ivory px-3 py-2 text-sm outline-none focus:border-gold"
@@ -91,7 +92,7 @@ export default function Show({ booking, statuses, whatsappUrl, whatsappTemplates
                                 {t(`admin.statuses.${s}`)}
                             </option>
                         ))}
-                    </select>
+                    </Select>
                     {Object.keys(whatsappTemplates).length > 0 && (
                         <div className="mt-4 rounded-md bg-turquoise-600/5 p-3 ring-1 ring-turquoise-600/25">
                             <p className="mb-2 text-xs font-bold text-ink-900">{t('admin.templates.title')}</p>

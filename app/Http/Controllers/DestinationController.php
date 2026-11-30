@@ -12,6 +12,7 @@ class DestinationController extends Controller
     public function index(): Response
     {
         return Inertia::render('Destinations/Index', [
+            'seo' => Seo::page('وجهات مصر - Egypt Destinations', 'القاهرة والأقصر وأسوان والإسكندرية وسيوة والغردقة وشرم الشيخ: اختار وجهتك وشوف رحلاتها. | Explore Egypt\'s top destinations and their tours.'),
             'destinations' => Destination::ordered()
                 ->withMin('activeTours as from_price', 'price')
                 ->withCount('activeTours as tours_count')

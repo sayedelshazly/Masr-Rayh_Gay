@@ -65,7 +65,19 @@ return [
     |
     */
 
-    'timezone' => 'UTC',
+    /*
+    | Traveller photo uploads need persistent file storage, which Vercel's
+    | read-only serverless disk does not have. Keep off until object storage
+    | (e.g. Supabase Storage) is wired up, then set PHOTO_UPLOADS=true.
+    */
+    /*
+    | Hidden-field + timing check on public forms (see RejectSpam).
+    */
+    'spam_guard' => (bool) env('SPAM_GUARD', true),
+
+    'photo_uploads' => (bool) env('PHOTO_UPLOADS', false),
+
+    'timezone' => env('APP_TIMEZONE', 'Africa/Cairo'),
 
     /*
     |--------------------------------------------------------------------------
