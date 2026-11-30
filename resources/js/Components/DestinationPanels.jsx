@@ -2,6 +2,7 @@ import { Link } from '@inertiajs/react';
 import { useState } from 'react';
 import { useLocale } from '../i18n/LocaleContext';
 import { formatPrice, localized } from '../lib/format';
+import Picture from './Picture';
 
 /**
  * Expanding-panels gallery for the home "Where to" section — the
@@ -32,7 +33,7 @@ export default function DestinationPanels({ destinations }) {
                         style={{ flexGrow: isActive ? 5 : 1, flexBasis: 0 }}
                     >
                         {destination.image ? (
-                            <img
+                            <Picture
                                 src={destination.image}
                                 alt={name}
                                 loading="lazy"

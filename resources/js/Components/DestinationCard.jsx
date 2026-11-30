@@ -1,6 +1,7 @@
 import { Link } from '@inertiajs/react';
 import { useLocale } from '../i18n/LocaleContext';
 import { formatPrice, localized } from '../lib/format';
+import Picture from './Picture';
 
 export default function DestinationCard({ destination }) {
     const { t, locale } = useLocale();
@@ -11,7 +12,8 @@ export default function DestinationCard({ destination }) {
             <div className="relative flex h-44 items-end overflow-hidden p-4">
                 {destination.image ? (
                     <>
-                        <img
+                        <Picture
+                            sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
                             src={destination.image}
                             alt={localized(destination, 'name', locale)}
                             loading="lazy"

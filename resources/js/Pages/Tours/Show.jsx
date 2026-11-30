@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Head, Link } from '@inertiajs/react';
+import { Head, Link, usePage } from '@inertiajs/react';
 import AppLayout from '../../Layouts/AppLayout';
 import Reveal from '../../Components/Reveal';
 import TourCard, { DurationLabel } from '../../Components/TourCard';
@@ -12,6 +12,7 @@ function SectionTitle({ children }) {
 
 export default function TourShow({ tour, relatedTours, departures = [], reviews = [] }) {
     const { t, locale } = useLocale();
+    const { site } = usePage().props;
     const destination = tour.destination ?? {};
     const includes = localized(tour, 'includes', locale) || [];
     const itinerary = tour.itinerary_days ?? [];
@@ -250,6 +251,14 @@ export default function TourShow({ tour, relatedTours, departures = [], reviews 
                             >
                                 {t('booking.cta')}
                             </Link>
+                            <a
+                                href={`https://wa.me/${(site?.whatsapp || t('topbar.phone')).replace(/\D/g, '')}?text=${encodeURIComponent(t('topbar.whatsappTourMessage').replace('{title}', localized(tour, 'title', locale)))}`}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="font-subhead mt-3 flex min-h-[44px] items-center justify-center rounded-md px-6 py-3 text-center font-bold text-gold-300 ring-1 ring-gold-500/60 transition-colors duration-150 ease-stone hover:bg-gold-500 hover:text-ink-900"
+                            >
+                                {t('topbar.bookOnWhatsapp')}
+                            </a>
                             <p className="mt-3 text-center text-xs leading-relaxed text-sand-100/50">{t('tours.show.bookNote')}</p>
                         </div>
                     </aside>

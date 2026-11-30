@@ -83,6 +83,7 @@ class SeoController extends Controller
             'Disallow: /admin',
             'Disallow: /my-bookings',
             'Disallow: /booking/',
+            'Disallow: /tours/*/book',
             'Disallow: /login',
             'Disallow: /register',
             '',

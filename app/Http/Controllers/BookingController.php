@@ -9,6 +9,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
+use App\Support\Seo;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -24,6 +25,7 @@ class BookingController extends Controller
         $departures = collect(TourDeparture::publicList($tour->departures()->upcoming()->get()));
 
         return Inertia::render('Bookings/Create', [
+            'seo' => Seo::page('حجز رحلة', null, null, true),
             'tour' => $tour,
             'departures' => $departures,
             'initial' => [
@@ -145,6 +147,7 @@ class BookingController extends Controller
         $booking->load(['tour.destination', 'departure', 'review', 'galleryPhotos']);
 
         return Inertia::render('Bookings/Show', [
+            'seo' => Seo::page('تأكيد الحجز', null, null, true),
             'booking' => $booking,
             'canReview' => $booking->canBeReviewed() && $booking->review === null,
             'canSharePhotos' => $booking->canSharePhotos() && config('app.photo_uploads'),

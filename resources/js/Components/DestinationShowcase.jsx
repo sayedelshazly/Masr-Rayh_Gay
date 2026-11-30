@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useLocale } from '../i18n/LocaleContext';
 import { formatPrice, localized } from '../lib/format';
 import Button from './Button';
+import Picture from './Picture';
 
 /**
  * Stage + rail browsing for the destinations list: one destination
@@ -96,7 +97,7 @@ export default function DestinationShowcase({ destinations }) {
                     <div className="absolute inset-0 overflow-hidden">
                         {destination.image ? (
                             <>
-                                <img
+                                <Picture
                                     src={destination.image}
                                     alt={localized(destination, 'name', locale)}
                                     className="animate-stage-photo absolute inset-0 h-full w-full object-cover"
@@ -206,7 +207,7 @@ export default function DestinationShowcase({ destinations }) {
                         >
                             <span className="absolute inset-0">
                                 {item.image ? (
-                                    <img src={item.image} alt="" loading="lazy" className="h-full w-full object-cover" draggable="false" />
+                                    <Picture src={item.image} alt="" loading="lazy" className="h-full w-full object-cover" draggable="false" />
                                 ) : (
                                     <span className={`flex h-full w-full items-center justify-center bg-gradient-to-br ${item.gradient ?? 'from-nile-800 to-nile-950'}`}>
                                         <span aria-hidden="true" className="font-glyph text-2xl text-white/60">{item.glyph ?? '𓂀'}</span>

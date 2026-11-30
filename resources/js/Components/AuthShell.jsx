@@ -1,5 +1,6 @@
 import { BrandMark } from './Navbar';
 import { useLocale } from '../i18n/LocaleContext';
+import Picture from './Picture';
 
 /**
  * The auth stage: one wide glass card split in two. On one side a
@@ -41,7 +42,7 @@ export default function AuthShell({ children }) {
                                 className="auth-photo absolute inset-0"
                                 style={{ animationDelay: `${i * 8}s` }}
                             >
-                                <img src={src} alt="" className="auth-zoom h-full w-full object-cover" />
+                                <Picture src={src} alt="" className="auth-zoom h-full w-full object-cover" />
                             </div>
                         ))}
                         <div className="absolute inset-0 bg-gradient-to-t from-nile-950/95 via-nile-950/30 to-nile-950/15" />

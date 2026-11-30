@@ -14,7 +14,7 @@ class TourController extends Controller
 {
     public function index(Request $request): Response
     {
-        $filters = $request->only(['search', 'destination', 'type', 'max_price', 'sort']);
+        $filters = $request->only(['search', 'destination', 'type', 'max_price', 'duration', 'sort']);
 
         $paginator = Tour::active()
             ->select(['id', 'destination_id', 'slug', 'image', 'title_ar', 'title_en', 'summary_ar', 'summary_en',
@@ -42,6 +42,14 @@ class TourController extends Controller
             ->when($filters['max_price'] ?? null, function ($query, $maxPrice) {
                 $query->where('price', '<=', (float) $maxPrice);
             })
+            ->when($filters['duration'] ?? null, function ($query, $duration) {
+                match ($duration) {
+                    'day' => $query->where('duration_days', 1),
+                    '2-3' => $query->whereBetween('duration_days', [2, 3]),
+                    '4+' => $query->where('duration_days', '>=', 4),
+                    default => null,
+                };
+            })
             ->when($filters['sort'] ?? 'featured', function ($query, $sort) {
                 match ($sort) {
                     'price_asc' => $query->orderBy('price'),
@@ -59,6 +67,7 @@ class TourController extends Controller
         Tour::applyRealRatings($tours);
 
         return Inertia::render('Tours/Index', [
+            'seo' => Seo::page('رحلات في مصر - Egypt Tours', 'رحلات يومية وعدة أيام في القاهرة والأقصر وأسوان والبحر الأحمر، بأسعار واضحة ومرشدين مصريين. | Day trips and multi-day tours across Egypt with expert local guides.', null),
             'tours' => $tours,
             'pagination' => [
                 'current_page' => $paginator->currentPage(),
@@ -72,6 +81,7 @@ class TourController extends Controller
                 'destination' => $filters['destination'] ?? '',
                 'type' => $filters['type'] ?? '',
                 'max_price' => $filters['max_price'] ?? '',
+                'duration' => in_array($filters['duration'] ?? '', ['day', '2-3', '4+'], true) ? $filters['duration'] : '',
                 'sort' => $filters['sort'] ?? 'featured',
             ],
         ]);

@@ -2,6 +2,7 @@ import { Link } from '@inertiajs/react';
 import { useLocale } from '../i18n/LocaleContext';
 import { formatPrice, localized } from '../lib/format';
 import { DurationLabel } from './TourCard';
+import Picture from './Picture';
 
 /**
  * Full-bleed image tour card — the same language as the destination
@@ -22,7 +23,8 @@ export default function TourImageCard({ tour }) {
             className="group relative block h-full overflow-hidden rounded-lg shadow-2xl shadow-black/40 ring-1 ring-white/10"
         >
             {photo ? (
-                <img
+                <Picture
+                            sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
                     src={photo}
                     alt={localized(tour, 'title', locale)}
                     loading="lazy"

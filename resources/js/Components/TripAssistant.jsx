@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from '@inertiajs/react';
 import { useLocale } from '../i18n/LocaleContext';
 import { formatPrice, localized } from '../lib/format';
+import Picture from './Picture';
 
 const QUESTIONS = [
     {
@@ -212,7 +213,7 @@ export default function TripAssistant() {
                                                 href={tour.url}
                                                 className="flex gap-3 rounded-md bg-white/5 p-2 ring-1 ring-white/10 transition hover:ring-gold-500/60"
                                             >
-                                                {tour.image && <img src={tour.image} alt="" className="h-16 w-20 shrink-0 rounded-sm object-cover" loading="lazy" />}
+                                                {tour.image && <Picture src={tour.image} alt="" className="h-16 w-20 shrink-0 rounded-sm object-cover" loading="lazy" />}
                                                 <span className="min-w-0">
                                                     <span className="block truncate text-sm font-bold text-sand-100">{localized(tour, 'title', locale)}</span>
                                                     <span className="mt-0.5 block text-[11px] text-sand-100/60">

@@ -1,4 +1,6 @@
 import { Head, Link, useForm, usePage} from '@inertiajs/react';
+import SpamTrap, { spamFields } from '../Components/SpamTrap';
+
 import AppLayout from '../Layouts/AppLayout';
 import Reveal from '../Components/Reveal';
 import { useLocale } from '../i18n/LocaleContext';
@@ -66,6 +68,7 @@ export default function PlanTrip({ destinations = [], submitted = false, prefill
         interests: [],
         notes: '',
         locale,
+        ...spamFields(usePage().props),
     });
 
     const toggle = (field, value) => {
@@ -113,6 +116,7 @@ export default function PlanTrip({ destinations = [], submitted = false, prefill
                     ) : (
                         <Reveal>
                             <form onSubmit={submit} className="rounded-lg bg-nile-950/70 p-6 shadow-lg shadow-black/25 ring-1 ring-white/10 backdrop-blur sm:p-8">
+                                <SpamTrap value={form.data.website} onChange={(value) => form.setData('website', value)} />
                                 <span className={labelClass}>{t('planTrip.destinationsLabel')}</span>
                                 <div className="mt-2.5 flex flex-wrap gap-2">
                                     {destinations.map((destination) => (

@@ -8,6 +8,7 @@ import WhatsAppFloat from '../Components/WhatsAppFloat';
 import TripAssistant from '../Components/TripAssistant';
 import CookieNotice from '../Components/CookieNotice';
 import { useLocale } from '../i18n/LocaleContext';
+import Picture from '../Components/Picture';
 
 /**
  * Site-wide chrome: fixed navbar on top, footer at the bottom, page
@@ -60,7 +61,7 @@ export default function AppLayout({ children, backdrop }) {
     return (
         <div className="relative isolate flex min-h-screen flex-col bg-nile-950 font-sans text-sand-100 antialiased">
             <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-nile-950">
-                <img src={image} alt="" className="h-full w-full object-cover opacity-40" />
+                <Picture src={image} alt="" className="h-full w-full object-cover opacity-40" />
                 <div className="absolute inset-0 bg-gradient-to-b from-nile-950/60 via-nile-950/30 to-nile-950/70" />
             </div>
             <AnnouncementBar />

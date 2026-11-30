@@ -9,6 +9,7 @@ import OrnamentDivider from '../Components/OrnamentDivider';
 import Reveal from '../Components/Reveal';
 import { useLocale } from '../i18n/LocaleContext';
 import { stats, toHieroglyphs } from '../data/home';
+import Picture from '../Components/Picture';
 
 function SectionHeading({ kicker, title, subtitle, dark = false }) {
     return (
@@ -56,7 +57,7 @@ function Hero() {
         <section className="relative flex min-h-[100vh] flex-col overflow-hidden bg-nile-950">
             {/* Promotional video background (Pexels, see docs/IMAGE_CREDITS.md).
                 Reduced-motion visitors get the still poster instead. */}
-            <img
+            <Picture
                 src="/images/destinations/cairo-giza.jpg"
                 alt=""
                 aria-hidden="true"
@@ -69,7 +70,7 @@ function Hero() {
                 loop
                 playsInline
                 preload="metadata"
-                poster="/images/destinations/cairo-giza.jpg"
+                poster="/images/destinations/cairo-giza.webp"
                 aria-hidden="true"
             >
                 <source src="/videos/egypt-hero.mp4" type="video/mp4" />

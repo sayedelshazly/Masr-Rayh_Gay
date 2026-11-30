@@ -1,4 +1,6 @@
-import { Head, Link, useForm } from '@inertiajs/react';
+import { Head, Link, useForm, usePage } from '@inertiajs/react';
+import SpamTrap, { spamFields } from '../../Components/SpamTrap';
+
 import AppLayout from '../../Layouts/AppLayout';
 import Reveal from '../../Components/Reveal';
 import { DurationLabel } from '../../Components/TourCard';
@@ -32,6 +34,7 @@ export default function BookingCreate({ tour, initial, departures = [] }) {
         children: initial?.children ?? 0,
         notes: '',
         locale,
+        ...spamFields(usePage().props),
     });
 
     transform((formData) => ({ ...formData, locale }));
@@ -68,6 +71,7 @@ export default function BookingCreate({ tour, initial, departures = [] }) {
 
             <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
                 <form onSubmit={submit} noValidate>
+                    <SpamTrap value={data.website} onChange={(value) => setData('website', value)} />
                     <div className="grid items-start gap-10 lg:grid-cols-[1fr_340px]">
                         {/* Booking form */}
                         <div className="rounded-lg bg-nile-950/70 p-6 shadow-lg shadow-black/25 ring-1 ring-white/10 backdrop-blur sm:p-8">

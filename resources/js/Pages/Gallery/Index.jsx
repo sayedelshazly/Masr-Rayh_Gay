@@ -3,6 +3,7 @@ import AppLayout from '../../Layouts/AppLayout';
 import Reveal from '../../Components/Reveal';
 import { useLocale } from '../../i18n/LocaleContext';
 import { localized } from '../../lib/format';
+import Picture from '../../Components/Picture';
 
 export default function GalleryIndex({ photos = [] }) {
     const { t, locale } = useLocale();
@@ -33,7 +34,7 @@ export default function GalleryIndex({ photos = [] }) {
                         {photos.map((photo, index) => (
                             <Reveal key={photo.id} delay={Math.min(index % 3, 2) * 90}>
                                 <figure className="group relative h-80 overflow-hidden rounded-lg ring-1 ring-white/10">
-                                    <img
+                                    <Picture
                                         src={photo.url}
                                         alt={photo.caption ?? photo.tour?.[`title_${locale}`] ?? ''}
                                         loading="lazy"

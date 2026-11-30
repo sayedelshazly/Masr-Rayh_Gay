@@ -8,6 +8,13 @@ import { formatPrice, localized } from '../../lib/format';
 
 const MAX_PRICE_OPTIONS = ['', 1500, 2000, 4000, 7000, 15000];
 
+const DURATION_OPTIONS = [
+    ['', 'tours.durationAny'],
+    ['day', 'tours.durationDay'],
+    ['2-3', 'tours.duration23'],
+    ['4+', 'tours.duration4'],
+];
+
 const SORT_OPTIONS = ['featured', 'price_asc', 'price_desc', 'rating', 'duration'];
 
 const SORT_LABEL_KEYS = {
@@ -45,7 +52,7 @@ export default function ToursIndex({ tours, pagination, destinations, types, fil
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [search]);
 
-    const hasFilters = filters.search || filters.destination || filters.type || filters.max_price;
+    const hasFilters = filters.search || filters.destination || filters.type || filters.max_price || filters.duration;
 
     return (
         <AppLayout>
@@ -66,7 +73,7 @@ export default function ToursIndex({ tours, pagination, destinations, types, fil
             <Reveal>
             <section className="mx-auto max-w-7xl px-4 pb-16 sm:px-6">
                 {/* Filters — every change re-queries the server (Inertia, state preserved) */}
-                <div className="grid gap-3 rounded-lg bg-nile-950/70 p-4 shadow-lg shadow-black/25 ring-1 ring-white/10 backdrop-blur sm:grid-cols-2 lg:grid-cols-5">
+                <div className="grid gap-3 rounded-lg bg-nile-950/70 p-4 shadow-lg shadow-black/25 ring-1 ring-white/10 backdrop-blur sm:grid-cols-2 lg:grid-cols-6">
                     <input
                         type="search"
                         value={search}
@@ -116,6 +123,18 @@ export default function ToursIndex({ tours, pagination, destinations, types, fil
                         ))}
                     </select>
                     <select
+                        value={filters.duration ?? ''}
+                        onChange={(event) => apply({ ...filters, duration: event.target.value, page: undefined })}
+                        className={inputClass}
+                        aria-label={t('tours.duration')}
+                    >
+                        {DURATION_OPTIONS.map(([value, key]) => (
+                            <option key={value || 'any'} value={value}>
+                                {value === '' ? `${t('tours.duration')}: ${t(key)}` : t(key)}
+                            </option>
+                        ))}
+                    </select>
+                    <select
                         value={filters.sort ?? 'featured'}
                         onChange={(event) => apply({ ...filters, sort: event.target.value, page: undefined })}
                         className={inputClass}
@@ -139,7 +158,7 @@ export default function ToursIndex({ tours, pagination, destinations, types, fil
                             type="button"
                             onClick={() => {
                                 setSearch('');
-                                apply({ search: '', destination: '', type: '', max_price: '', sort: filters.sort });
+                                apply({ search: '', destination: '', type: '', max_price: '', duration: '', sort: filters.sort });
                             }}
                             className="text-sm font-semibold text-gold-300 transition-colors hover:text-gold-500"
                         >

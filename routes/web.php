@@ -40,7 +40,7 @@ Route::get('/', HomeController::class)->name('home');
 
 Route::middleware('guest')->group(function () {
     Route::get('/register', [RegisteredUserController::class, 'create'])->name('register');
-    Route::post('/register', [RegisteredUserController::class, 'store'])->middleware('throttle:10,1');
+    Route::post('/register', [RegisteredUserController::class, 'store'])->middleware(['throttle:10,1', 'spam']);
     Route::get('/login', [AuthenticatedSessionController::class, 'create'])->name('login');
     Route::post('/login', [AuthenticatedSessionController::class, 'store'])->middleware('throttle:10,1');
 });
@@ -58,7 +58,7 @@ Route::get('/tours', [TourController::class, 'index'])->name('tours.index');
 Route::get('/tours/{tour:slug}', [TourController::class, 'show'])->name('tours.show');
 Route::get('/tours/{tour:slug}/book', [BookingController::class, 'create'])->name('bookings.create');
 Route::post('/tours/{tour:slug}/bookings', [BookingController::class, 'store'])
-    ->middleware('throttle:60,1')
+    ->middleware(['throttle:60,1', 'spam'])
     ->name('bookings.store');
 Route::get('/booking/{booking:reference}', [BookingController::class, 'show'])
     ->middleware('throttle:60,1')
@@ -75,12 +75,12 @@ Route::post('/booking/{booking:reference}/photos', [GalleryController::class, 's
 Route::get('/guides', [GuidesController::class, 'index'])->name('guides.index');
 Route::get('/film-your-journey', [FilmRequestController::class, 'create'])->name('film.create');
 Route::post('/film-your-journey', [FilmRequestController::class, 'store'])
-    ->middleware('throttle:30,1')
+    ->middleware(['throttle:30,1', 'spam'])
     ->name('film.store');
 
 Route::get('/plan-your-trip', [TripRequestController::class, 'create'])->name('plan-trip.create');
 Route::post('/plan-your-trip', [TripRequestController::class, 'store'])
-    ->middleware('throttle:30,1')
+    ->middleware(['throttle:30,1', 'spam'])
     ->name('plan-trip.store');
 
 Route::get('/academy', [AcademyController::class, 'index'])->name('academy.index');

@@ -1,9 +1,12 @@
 import { Head, Link, useForm, usePage} from '@inertiajs/react';
+import SpamTrap, { spamFields } from '../Components/SpamTrap';
+
 import AppLayout from '../Layouts/AppLayout';
 import Reveal from '../Components/Reveal';
 import Button from '../Components/Button';
 import { useLocale } from '../i18n/LocaleContext';
 import { formatPrice, localized } from '../lib/format';
+import Picture from '../Components/Picture';
 
 const inputClass =
     'w-full rounded-sm border border-sand-100/20 bg-white/5 px-3.5 py-2.5 text-sm text-sand-100 placeholder:text-sand-100/35 focus:border-gold-500 focus:outline-none focus:ring-2 focus:ring-gold-500/30 [&>option]:text-ink-900 [color-scheme:dark]';
@@ -30,6 +33,7 @@ export default function FilmYourJourney({ packages, tours, initial, submitted })
         phone: '',
         email: initial.email ?? '',
         notes: '',
+        ...spamFields(usePage().props),
     });
 
     const submit = (event) => {
@@ -58,11 +62,11 @@ export default function FilmYourJourney({ packages, tours, initial, submitted })
                                 muted
                                 loop
                                 playsInline
-                                poster="/images/destinations/cairo-giza.jpg"
+                                poster="/images/destinations/cairo-giza.webp"
                             >
                                 <source src="/videos/egypt-hero.mp4" type="video/mp4" />
                             </video>
-                            <img
+                            <Picture
                                 src="/images/destinations/cairo-giza.jpg"
                                 alt=""
                                 className="absolute inset-0 hidden h-full w-full object-cover motion-reduce:block"
@@ -184,6 +188,7 @@ export default function FilmYourJourney({ packages, tours, initial, submitted })
                                 </div>
                             ) : (
                                 <form onSubmit={submit} className="space-y-5">
+                                    <SpamTrap value={form.data.website} onChange={(value) => form.setData('website', value)} />
                                     <div>
                                         {label(t('film.package'))}
                                         <div className="grid gap-2 sm:grid-cols-3">

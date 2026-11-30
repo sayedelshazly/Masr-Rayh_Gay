@@ -1,6 +1,7 @@
 import { useLocale } from '../i18n/LocaleContext';
 import { formatPrice, localized } from '../lib/format';
 import Button from './Button';
+import Picture from './Picture';
 
 /** Duration label: "1 day" / "3 days · 2 nights" (localized via common strings). */
 export function DurationLabel({ tour, className = '' }) {
@@ -27,7 +28,8 @@ export default function TourCard({ tour }) {
             <div className="relative flex h-44 items-end overflow-hidden p-4">
                 {photo ? (
                     <>
-                        <img
+                        <Picture
+                            sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
                             src={photo}
                             alt={localized(tour, 'title', locale)}
                             loading="lazy"

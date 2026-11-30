@@ -7,6 +7,7 @@ use App\Models\GalleryPhoto;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\ValidationException;
+use App\Support\Seo;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -32,7 +33,10 @@ class GalleryController extends Controller
                 ],
             ]);
 
-        return Inertia::render('Gallery/Index', ['photos' => $photos]);
+        return Inertia::render('Gallery/Index', [
+            'photos' => $photos,
+            'seo' => Seo::page('معرض الصور - Gallery', 'صور حقيقية من رحلات مسافرينا. | Real photos from our travellers\' trips.'),
+        ]);
     }
 
     /**

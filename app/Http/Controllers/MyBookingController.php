@@ -34,6 +34,7 @@ class MyBookingController extends Controller
             });
 
         return Inertia::render('Bookings/Mine', [
+            'seo' => \App\Support\Seo::page('حجوزاتي', null, null, true),
             'bookings' => $bookings,
         ]);
     }
